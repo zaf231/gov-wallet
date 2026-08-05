@@ -1,0 +1,27 @@
+# Copy-paste on Ubuntu VPS (one block at a time)
+
+# --- 0) Open ports (UFW + Hetzner Cloud firewall: TCP 5173, 4173, 3000 as needed) ---
+sudo ufw allow OpenSSH
+sudo ufw allow 5173/tcp
+sudo ufw allow 4173/tcp
+sudo ufw allow 3000/tcp
+sudo ufw enable
+sudo ufw status
+
+# --- 1) Fresh sync (removes local edits to tracked files; use only if you have no custom changes) ---
+cd /var/new-era-v2
+pkill -f vite 2>/dev/null || true
+git fetch origin
+git reset --hard origin/main
+pnpm install
+
+# --- 2) Development (site: http://YOUR_IP:5173/ — must use port 5173) ---
+pnpm dev
+
+# --- 3) Production static server (after build; http://YOUR_IP:3000/) ---
+pnpm build
+pnpm start
+
+# If port 5173 "already in use", find and stop the old process:
+# ss -tlnp | grep 5173
+# kill <PID>

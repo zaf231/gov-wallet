@@ -1,0 +1,295 @@
+/* ============================================
+   LOGIN PAGE STYLES
+   ============================================ */
+
+/* --- Layout --- */
+.login-page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.login-page__bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  background-image: url("/icons/background_1.png");
+  background-color: #0a1a2e;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.login-page__container {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+/* --- Demo Button --- */
+.login-page__demo-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 60px; /* increased from 16px to move the demo button down */
+}
+
+.login-page__demo-btn {
+  padding: 8px 20px;
+  border: 1px solid var(--gov-border-cyan);
+  border-radius: 6px;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.login-page__demo-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --- Logo Section --- */
+.login-page__logo-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  margin-top: -260px;
+}
+
+.login-page__logo-image {
+  width: 280px;
+  max-width: 80%;
+  height: auto;
+}
+
+/* --- Action Buttons --- */
+.login-page__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 13px 16px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.login-btn--primary {
+  background-color: var(--gov-cyan-button);
+  color: white;
+  border: none;
+}
+
+.login-btn--primary:hover {
+  background-color: var(--gov-cyan);
+}
+
+.login-btn--outline {
+  background-color: transparent;
+  border: 1.5px solid var(--gov-border-white, rgba(255, 255, 255, 0.7));
+  color: white;
+  font-weight: 500;
+}
+
+.login-btn--outline:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.login-btn--event {
+  background-color: transparent;
+  border: 1.5px solid white;
+  color: white;
+  font-weight: 500;
+}
+
+.login-btn--event:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: white;
+}
+
+.login-btn__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* --- Age Badge --- */
+.login-page__age-badge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-weight: 600;
+}
+
+.login-page__star {
+  position: absolute;
+  font-size: 6px;
+}
+
+.login-page__star--tl {
+  top: -4px;
+  left: -4px;
+}
+
+.login-page__star--tr {
+  top: -4px;
+  right: -4px;
+}
+
+.login-page__star--b {
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* --- Divider --- */
+.login-page__divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.login-page__divider-line {
+  flex: 1;
+  height: 1px;
+  background-color: white;
+}
+
+.login-page__divider-text {
+  color: white;
+  font-size: 14px;
+}
+
+/* --- Footer --- */
+.login-page__footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 0 32px;
+}
+
+.login-page__bottom-icon {
+  height: 42px;
+  width: auto;
+  opacity: 0.9;
+}
+
+/* --- Site access gate --- */
+.site-gate__container {
+  justify-content: center;
+  gap: 8px;
+}
+
+.site-gate__logo-area {
+  margin-top: 0;
+  flex: 0;
+  padding-top: 48px;
+}
+
+.site-gate__form {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+
+.site-gate__title {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+  margin: 0;
+}
+
+.site-gate__subtitle {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  text-align: center;
+  margin: 0 0 8px;
+}
+
+.site-gate__field {
+  display: grid;
+  gap: 8px;
+}
+
+.site-gate__label {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+}
+
+.site-gate__input {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 14px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 16px;
+}
+
+.site-gate__input:focus {
+  outline: none;
+  border-color: rgba(0, 174, 239, 0.85);
+  box-shadow: 0 0 0 2px rgba(0, 174, 239, 0.25);
+}
+
+.site-gate__error {
+  color: #ffb4b4;
+  font-size: 13px;
+  margin: 0;
+  text-align: center;
+}
+
+.site-gate__hint {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+  margin: 0;
+  text-align: center;
+}
+
+.site-gate__lockout {
+  color: #ffd699;
+  font-size: 13px;
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+.site-gate__submit {
+  margin-top: 4px;
+}
+
+
+
+
+

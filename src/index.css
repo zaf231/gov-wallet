@@ -1,0 +1,70 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* iOS Safari PWA fix: background on both html and body */
+html {
+  height: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #0a1a2e;
+  overscroll-behavior: none;
+  position: relative;
+}
+
+body {
+  height: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  background: #0a1a2e;
+  color: white;
+  overscroll-behavior: none;
+  position: relative;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.site-auth-loading {
+  min-height: 100vh;
+  background: #111318;
+}
+
+:root {
+  /* === Gov.gr Brand Colors === */
+  --gov-blue-dark: #0a3d7c;
+  --gov-blue-primary: #1a5fb4;
+  --gov-blue-header: #5a9fd4;
+  --gov-cyan: #4fc3dc;
+  --gov-cyan-button: #3bb4d0;
+  --gov-border-muted: #4a6a8a;
+  --gov-border-cyan: #4a9eca;
+  --gov-green: #6b9b37;
+
+  /* Whiter/brighter borders (login) */
+  --gov-border-white: rgba(255, 255, 255, 0.7);
+  --gov-border-event: rgba(100, 180, 80, 0.9);
+  
+  /* Photo offset for ID page */
+  --photo-offset-y: 59px;
+}

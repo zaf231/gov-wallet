@@ -1,0 +1,358 @@
+/* ============================================
+   ID PAGE (Vite/React version of your new page)
+   ============================================ */
+
+:root {
+  /* Gov.gr brand */
+  --gov-blue-primary: #1a5fb4;
+  --gov-blue-header: #5a9fd4;
+  --gov-cyan: #4fc3dc;
+
+  /* Action buttons */
+  --btn-wallet-bg: #1a2a40;
+  --btn-wallet-hover: #243750;
+  --btn-light-bg: #a8b8cc;
+  --btn-light-hover: #b8c8dc;
+  --btn-white-bg: #d8e4f0;
+  --btn-white-hover: #e4ecf4;
+  --btn-icon-blue: #3b5998;
+  --btn-text-dark: #1e3a5f;
+}
+
+/* --- Layout --- */
+.id-page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.id-page__background {
+  position: fixed;
+  inset: 0;
+  background-image: url("/icons/background_id.png");
+  background-color: var(--gov-blue-primary);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+/* --- Header Navigation --- */
+.id-page__header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--gov-blue-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 12px;
+}
+
+.id-page__nav-btn {
+  background: transparent;
+  border: none;
+  padding: 10px;
+  margin: -10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.id-page__title {
+  color: white;
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* --- Scrollable Content --- */
+.id-page__content {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+.id-page__content-inner {
+  padding: 0;
+}
+
+/* --- Hero Section (ID Info + Photo) --- */
+.id-page__hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 24px 20px 32px;
+  gap: 16px;
+  background-color: var(--gov-blue-header);
+}
+
+.id-page__id-info {
+  flex: 1;
+}
+
+.id-page__label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  margin: 0 0 2px 0;
+}
+
+.id-page__id-number {
+  color: white;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  margin: 0 0 12px 0;
+}
+
+.id-page__date {
+  color: white;
+  font-size: 18px;
+  margin: 0;
+}
+
+.id-page__photo-wrapper {
+  width: 144px;
+  height: 176px;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: white;
+  flex-shrink: 0;
+  transform: translateY(20px);
+}
+
+
+.id-page__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* ============================================
+   ACTION BUTTONS
+   ============================================ */
+
+.id-page__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+  padding: 1.25rem;
+}
+
+.id-action-btn {
+  display: flex;
+  align-items: center;
+  border-radius: 0.875rem;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: none;
+  height: 4rem;
+}
+
+.id-action-btn--wallet {
+  background-color: var(--btn-wallet-bg);
+  padding: 0 0.875rem;
+  gap: 0.625rem;
+}
+
+.id-action-btn--wallet:hover {
+  background-color: var(--btn-wallet-hover);
+}
+
+.id-action-btn--light {
+  background-color: var(--btn-light-bg);
+  padding: 0 0.75rem;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.id-action-btn--light:hover {
+  background-color: var(--btn-light-hover);
+}
+
+.id-action-btn--white {
+  background-color: var(--btn-white-bg);
+  padding: 0 0.875rem;
+  gap: 0.625rem;
+}
+
+.id-action-btn--white:hover {
+  background-color: var(--btn-white-hover);
+}
+
+.id-action-btn__wallet-icon {
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.id-action-btn__pdf-icon {
+  width: 24px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.id-action-btn__qr-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.id-action-btn__scan-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+}
+
+.id-action-btn__text-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.id-action-btn__sublabel {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.625rem;
+  font-weight: 400;
+}
+
+.id-action-btn__title {
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.id-action-btn__sublabel-dark {
+  color: #5a6a7a;
+  font-size: 0.625rem;
+  font-weight: 400;
+}
+
+.id-action-btn__title-dark {
+  color: var(--btn-text-dark);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.id-action-btn__single-text {
+  color: var(--btn-text-dark);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* ============================================
+   PERSONAL FIELDS
+   ============================================ */
+
+.id-page__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 20px;
+}
+
+.id-page__field {
+  border-bottom: 1px solid rgba(79, 195, 220, 0.5);
+  padding: 12px 0 10px;
+}
+
+.id-page__field-label {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 4px 0;
+}
+
+.id-page__field-value {
+  color: white;
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* ============================================
+   FOOTER ELEMENTS
+   ============================================ */
+
+.id-page__doc-code {
+  margin-top: 24px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  gap: 12px;
+}
+
+.id-page__doc-code p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.id-page__copy-btn {
+  background: transparent;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  opacity: 0.7;
+  border-radius: 6px;
+}
+
+.id-page__copy-btn:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.id-page__disclaimer {
+  margin-top: 16px;
+  text-align: center;
+  padding: 0 20px 28px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+}
+
+.id-page__disclaimer p {
+  margin: 2px 0;
+}
+
+/* Responsive */
+@media (max-width: 420px) {
+  .id-page__hero {
+    padding: 22px 16px 28px;
+  }
+
+  .id-page__photo-wrapper {
+    width: 128px;
+    height: 160px;
+  }
+
+  .id-page__id-number {
+    font-size: 32px;
+  }
+
+  .id-page__actions {
+    padding: 18px 16px;
+  }
+
+  .id-page__fields {
+    padding: 0 16px;
+  }
+
+  .id-page__doc-code {
+    padding: 0 16px;
+  }
+}

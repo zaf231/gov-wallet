@@ -1,0 +1,52 @@
+.site-gate-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111318;
+  padding: 24px;
+}
+
+.site-gate-box {
+  width: 100%;
+  max-width: 320px;
+  background: #1a1d24;
+  border: 1px solid #2a2f3a;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.site-gate-box__input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #3a4150;
+  border-radius: 8px;
+  background: #0f1115;
+  color: #fff;
+  font-size: 16px;
+  padding: 14px 12px;
+  outline: none;
+}
+
+.site-gate-box__input:focus {
+  border-color: #5b8def;
+}
+
+.site-gate-box__input:disabled {
+  opacity: 0.6;
+}
+
+.site-gate-box__error {
+  margin: 10px 0 0;
+  color: #ff8a8a;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.site-gate-box__lockout {
+  margin: 10px 0 0;
+  color: #ffc266;
+  font-size: 12px;
+  text-align: center;
+}

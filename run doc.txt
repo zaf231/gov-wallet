@@ -1,0 +1,3 @@
+c:\Users\chris\Desktop\projectsd\govera; npm run build
+cd c:\Users\chris\Desktop\projectsd\govera; npm run dev -- --host
+timeout /t 3 /nobreak

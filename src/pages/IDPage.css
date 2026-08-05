@@ -1,0 +1,517 @@
+/* ============================================
+   ID PAGE (Vite/React version of your new page)
+   Updated: increased thickness & visibility of outer gray ring
+   (only the outer-ring size/color and related uses were increased;
+    sizes, radii and other colors unchanged)
+   Latest changes: Action buttons completely updated (size, inner grey ring, text alignment & colors)
+   All other sections remain unchanged!
+   ============================================ */
+
+/* Action buttons variables */
+:root {
+  --btn-wallet-bg: linear-gradient(180deg, #0f2338 0%, #112a42 100%);
+  --btn-wallet-hover: #243750;
+  --btn-light-bg: rgba(255,255,255,0.12);
+  --btn-light-hover: rgba(255,255,255,0.18);
+  --btn-white-bg: #ffffff;
+  --btn-white-hover: #f6fbff;
+  --btn-icon-blue: #3b5998;
+  --btn-text-dark: #0B3F73;
+
+  /* Updated sizing for buttons */
+  --action-height: 52px;
+  --action-radius: 13px;
+  --action-gap: 10px;
+  --action-padding: 12px;
+  --action-border: 1.2px;
+
+  /* OUTER RING */
+  --action-outer-ring: 3px;
+  --action-outer-ring-color: rgba(12,34,56,0.20);
+
+  /* INNER GREY BORDER (inside the button) */
+  --inner-grey: 1.5px solid rgba(140, 140, 140, 0.45);
+}
+
+/* --- Layout --- */
+.id-page {
+  height: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  overscroll-behavior: none;
+  touch-action: pan-y; /* allow vertical scroll only; mitigates horizontal swipe */
+}
+
+.id-page__background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  background-image: url("/icons/background_id.png");
+  background-color: #5795c9;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Cover safe area with matching color */
+.id-page::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top, 0px);
+  background: #5795c9;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Phone: show the full background image */
+@media (max-width: 480px) {
+  .id-page__background {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+}
+
+/* --- Header Navigation --- */
+.id-page__header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: #5795c9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) 20px 14px;
+  min-height: 56px;
+}
+
+.id-page__nav-btn {
+  background: transparent;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+}
+
+.id-page__title {
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.01em;
+  text-align: center;
+  flex: 1;
+}
+
+/* --- Scrollable Content --- */
+.id-page__content {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: none;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+}
+
+.id-page__content-inner {
+  padding: 0;
+  padding-bottom: 40px;
+}
+
+/* --- Hero Section (ID Info + Photo) --- */
+.id-page__hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px 20px 20px;
+  gap: 16px;
+  background-color: #5795c9;
+  min-height: auto;
+}
+
+.id-page__id-info {
+  flex: 1;
+  position: relative;
+  top: 47px;
+}
+
+.id-page__label {
+  color: #ffffffd5;
+  font-size: 15px;
+  font-weight: 350;
+  margin: 0 0 2px 0;
+}
+
+.id-page__id-number {
+  color: #FFFFFF;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  margin: 0 0 12px 0;
+}
+
+.id-page__date {
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.id-page__photo-wrapper {
+  width: 173px;
+  height: 173px;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: white;
+  flex-shrink: 0;
+  margin-top: 0px;
+  transform: translateY(var(--photo-offset-y));
+}
+
+.id-page__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* ============================================
+   ACTION BUTTONS — Updated version (only this section changed)
+   ============================================ */
+
+.id-page__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--action-gap);
+  padding: 18px;
+  margin-top: 44px;
+}
+
+.id-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  height: var(--action-height);
+  border-radius: var(--action-radius);
+  transition: transform 0.16s ease, background 0.16s ease;
+  cursor: pointer;
+  border: none;
+  padding: 0 14px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  background: var(--btn-white-bg);
+  color: var(--btn-text-dark);
+
+  box-shadow:
+    0 10px 20px rgba(8, 18, 40, 0.13),
+    0 0 0 var(--action-outer-ring) var(--action-outer-ring-color);
+
+  border: var(--inner-grey);
+}
+
+.id-action-btn::after {
+  display: none;
+}
+
+.id-action-btn--wallet {
+  background: var(--btn-wallet-bg);
+  gap: 10px;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 0 12px;
+  color: #FFFFFF;
+
+  box-shadow:
+    0 12px 28px rgba(3, 10, 28, 0.42),
+    inset 0 -10px 16px rgba(5, 10, 20, 0.18),
+    0 0 0 var(--action-outer-ring) var(--action-outer-ring-color);
+
+  border: 1.8px solid rgba(160, 160, 160, 0.50);
+}
+
+.id-action-btn--wallet:hover {
+  background: linear-gradient(180deg, #12283c 0%, #153047 100%);
+  transform: translateY(-2px);
+}
+
+.id-action-btn--white {
+  background: var(--btn-white-bg);
+  gap: 10px;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 0 12px;
+
+  box-shadow:
+    0 12px 24px rgba(8, 18, 40, 0.11),
+    0 0 0 var(--action-outer-ring) var(--action-outer-ring-color);
+
+  border: var(--inner-grey);
+}
+
+.id-action-btn--white:hover {
+  background: var(--btn-white-hover);
+  transform: translateY(-2px);
+}
+
+.id-action-btn--light {
+  background: var(--btn-white-bg);
+  gap: 10px;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 0 12px;
+
+  box-shadow:
+    0 10px 20px rgba(8, 18, 40, 0.09),
+    0 0 0 var(--action-outer-ring) var(--action-outer-ring-color);
+
+  border: var(--inner-grey);
+}
+
+.id-action-btn--light:hover {
+  background: var(--btn-white-hover);
+  transform: translateY(-2px);
+}
+
+/* Icons sizes */
+.id-action-btn__wallet-icon {
+  width: 42px;
+  height: 32px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.id-action-btn__pdf-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.id-action-btn__qr-icon-new,
+.id-action-btn__scan-icon-new {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+/* Text styling */
+.id-action-btn__text-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+.id-action-btn--wallet .id-action-btn__sublabel {
+  color: #FFFFFF !important;          /* Προσθήκη στο → white */
+  font-size: 12px;
+  font-weight: 500;
+  margin: 0;
+  opacity: 0.92;
+}
+
+.id-action-btn--wallet .id-action-btn__title {
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 650;
+  margin: 0;
+}
+
+.id-action-btn--light .id-action-btn__single-text,
+.id-action-btn--white .id-action-btn__title-dark {
+  color: #000000;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.id-action-btn--white .id-action-btn__sublabel-dark {
+  color: #222222;
+  font-size: 12px;
+  font-weight: 500;
+  margin: 0;
+  opacity: 0.92;
+}
+
+/* ============================================
+   PERSONAL FIELDS
+   ============================================ */
+
+.id-page__fields {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin-top: 24px;
+}
+
+.id-page__field {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 20px 18px;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.55);
+}
+
+/* LABELS */
+.id-page__field-label {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+/* VALUES */
+.id-page__field-value {
+  color: #FFFFFF;
+  font-size: 30px;
+  font-weight: 500;            /* NOT bold */
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+  line-height: 1.15;
+  margin: 0;
+  white-space: pre-line;
+}
+
+/* Disable interactions for disabled nav button */
+.id-page__nav-btn[aria-disabled="true"] {
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* MOBILE */
+@media (max-width: 420px) {
+  .id-page__fields {
+    padding: 0;
+  }
+
+  .id-page__field {
+    padding: 12px 16px 16px;
+  }
+
+  .id-page__field-label {
+    font-size: 13px;
+  }
+
+  .id-page__field-value {
+    font-size: 28px;
+  }
+}
+
+
+/* ============================================
+   FOOTER ELEMENTS
+   ============================================ */
+
+.id-page__doc-code {
+  margin-top: 24px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(207, 230, 242, 0.7);
+  font-size: 14px;
+  gap: 12px;
+}
+
+.id-page__doc-code p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.id-page__copy-btn {
+  background: transparent;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  opacity: 0.7;
+  border-radius: 6px;
+}
+
+.id-page__copy-btn:hover {
+  opacity: 1;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.id-page__disclaimer {
+  margin-top: 16px;
+  text-align: center;
+  padding: 0 20px 28px;
+  color: rgba(207, 230, 242, 0.7);
+  font-size: 14px;
+}
+
+.id-page__disclaimer p {
+  margin: 2px 0;
+}
+
+/* Responsive */
+@media (max-width: 420px) {
+  .id-page__hero {
+    padding: 18px 16px 24px;
+  }
+
+  .id-page__photo-wrapper {
+    width: 166px;
+    height: 166px;
+  }
+
+  .id-page__id-number {
+    font-size: 28px;
+  }
+  
+  .id-page__date {
+    font-size: 16px;
+  }
+
+  .id-page__actions {
+    padding: 12px;
+    gap: 8px;
+    margin-top: 34px;
+  }
+  
+  .id-action-btn {
+    height: 50px;
+    border-radius: 12px;
+  }
+  
+  .id-action-btn__wallet-icon   { width: 40px; height: 30px; }
+  .id-action-btn__pdf-icon      { width: 34px; height: 34px; }
+  .id-action-btn__qr-icon-new,
+  .id-action-btn__scan-icon-new { width: 42px; height: 42px; }
+
+  .id-action-btn--wallet .id-action-btn__sublabel,
+  .id-action-btn--white .id-action-btn__sublabel-dark {
+    font-size: 11.5px;
+  }
+
+  .id-action-btn--wallet .id-action-btn__title,
+  .id-action-btn--light .id-action-btn__single-text,
+  .id-action-btn--white .id-action-btn__title-dark {
+    font-size: 15px;
+  }
+}
