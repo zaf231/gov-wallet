@@ -94,6 +94,25 @@
   min-height: 56px;
 }
 
+/*
+  iPhone 17 Pro Max only (440×956 @3x).
+  New iOS beta can leave nav under the Dynamic Island; push header down
+  without changing other devices.
+*/
+@media only screen
+  and (device-width: 440px)
+  and (device-height: 956px)
+  and (-webkit-device-pixel-ratio: 3) {
+  .id-page__header {
+    z-index: 10000;
+    padding-top: calc(max(env(safe-area-inset-top, 0px), 62px) + 30px);
+  }
+
+  .id-page::before {
+    height: max(env(safe-area-inset-top, 0px), 62px);
+  }
+}
+
 .id-page__nav-btn {
   background: transparent;
   border: none;
